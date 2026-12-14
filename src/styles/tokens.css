@@ -1,0 +1,58 @@
+/* MEDIVAULT Design Tokens (shared custom properties)
+   Reference token file synchronized with medivault-premium.css and tokens/medivault-tokens.json */
+:root {
+  /* Surfaces & Canvas (warm clinical stone) */
+  --mv-canvas: #f7f7f4;
+  --mv-surface: #ffffff;
+  --mv-surface-sidebar: #fbfbf9;
+  --mv-surface-subtle: #fafaf7;
+  --mv-hover: #f4f4ef;
+  --mv-slate-bg: #eff1ee;
+  --mv-slate-text: #45524b;
+
+  /* Hairlines & Dividers */
+  --mv-line: #e6e5de;
+  --mv-line-strong: #d5d4cb;
+
+  /* Ink & Typography Hierarchy (WCAG AA+ verified) */
+  --mv-ink: #16201c;
+  --mv-text: #334039;
+  --mv-muted: #526058;
+  --mv-subtle: #5b6860;
+
+  /* Brand Accent (Clinical Emerald) */
+  --mv-accent: #059669;
+  --mv-accent-strong: #047857;
+  --mv-accent-dark: #065f46;
+  --mv-accent-light: #eaf5ef;
+  --mv-accent-border: #c6e3d3;
+
+  /* Avatars */
+  --mv-avatar-bg: #eaf2ed;
+  --mv-avatar-border: #d5e5dc;
+  --mv-avatar-text: #2e5945;
+
+  /* Semantic Status Tokens */
+  --mv-green-bg: #e7f5ed;
+  --mv-green-fg: #0f5c3a;
+  --mv-amber-bg: #fef3d6;
+  --mv-amber-fg: #7c4a03;
+  --mv-blue-bg: #e9f2fc;
+  --mv-blue-fg: #1e548a;
+  --mv-red-bg: #fdeceb;
+  --mv-red-fg: #9b241c;
+
+  /* Shape & Elevation */
+  --mv-radius-sm: 6px;
+  --mv-radius: 10px;
+  --mv-radius-lg: 12px;
+  --mv-radius-modal: 14px;
+  --mv-shadow-sm: 0 1px 2px rgba(22, 32, 28, 0.05);
+  --mv-shadow-card-hover: 0 8px 22px -14px rgba(22, 32, 28, 0.22), 0 1px 3px rgba(22, 32, 28, 0.04);
+  --mv-shadow-md: 0 18px 44px -18px rgba(22, 32, 28, 0.28), 0 2px 8px rgba(22, 32, 28, 0.06);
+
+  /* Motion */
+  --mv-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mv-duration-fast: 140ms;
+  --mv-duration: 180ms;
+}

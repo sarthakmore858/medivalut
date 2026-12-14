@@ -1,0 +1,280 @@
+/* ==========================================================================
+   MEDIVAULT Dataset & Clinical UI Enhancements
+   Follows "The Clinical Ledger" tokens & impeccable Operate-mode rules.
+   ========================================================================== */
+
+.min-w-0 {
+  min-width: 0;
+}
+
+.dataset-loading-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  margin-bottom: 16px;
+  background: var(--mv-accent-light);
+  border: 1px solid var(--mv-accent-border);
+  border-radius: var(--mv-radius);
+  color: var(--mv-accent-dark);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Sortable table column headers */
+.th-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.th-sort-btn:hover {
+  color: var(--mv-ink);
+}
+
+.th-sort-btn .sort-idle {
+  opacity: 0.4;
+}
+
+.th-sort-btn .sort-active {
+  color: var(--mv-accent-strong);
+  opacity: 1;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.clinical-counts-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--mv-text);
+}
+
+/* Horizontal ranked bar list (charts) */
+.bar-list {
+  display: grid;
+  gap: 12px;
+}
+
+.bar-list-row {
+  display: grid;
+  gap: 5px;
+}
+
+.bar-list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bar-list-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mv-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.bar-list-value {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mv-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+  height: 7px;
+  background: var(--mv-slate-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--mv-accent-strong);
+  border-radius: 999px;
+  transition: width 240ms var(--mv-ease);
+}
+
+/* Vitals snapshot strip inside Patient Dossier */
+.vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: 12px;
+}
+
+.vital-tile {
+  padding: 12px 14px;
+  background: var(--mv-surface-subtle);
+  border: 1px solid var(--mv-line);
+  border-radius: var(--mv-radius);
+  display: grid;
+  gap: 4px;
+}
+
+.vital-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mv-muted);
+}
+
+.vital-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--mv-ink);
+  line-height: 1.25;
+}
+
+.vital-value small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mv-muted);
+}
+
+.vital-date {
+  font-size: 11.5px;
+  color: var(--mv-subtle);
+}
+
+/* Mini stats bar in Medications / Subviews */
+.mini-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.mini-stat-box {
+  padding: 14px 16px;
+  background: var(--mv-surface-subtle);
+  border: 1px solid var(--mv-line);
+  border-radius: var(--mv-radius);
+  display: grid;
+  gap: 4px;
+}
+
+.mini-stat-box span {
+  font-size: 12px;
+  color: var(--mv-muted);
+  font-weight: 500;
+}
+
+.mini-stat-box strong {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--mv-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Facility mini-cards & stacks */
+.stack-sm {
+  display: grid;
+  gap: 10px;
+}
+
+.stack-xs {
+  display: grid;
+  gap: 4px;
+}
+
+.facility-mini-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--mv-line);
+  border-radius: var(--mv-radius-sm);
+  background: var(--mv-surface-subtle);
+  color: var(--mv-muted);
+}
+
+.facility-mini-card > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.facility-mini-card strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mv-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.facility-mini-card span {
+  font-size: 12px;
+  color: var(--mv-muted);
+}
+
+/* Severe allergy alert styling (full border, never one-sided accent stripe) */
+.allergy-notice-severe {
+  background: var(--mv-red-bg) !important;
+  border-color: #f3c1bd !important;
+  color: var(--mv-red-fg) !important;
+}
+
+.allergy-notice-severe strong {
+  color: var(--mv-red-fg);
+}
+
+/* Cohort Analytics 2-column grid */
+.analytics-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.small-copy {
+  font-size: 13px;
+}
+
+.compact-select {
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 980px) {
+  .analytics-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .filter-group {
+    width: 100%;
+  }
+
+  .filter-group .filter-select {
+    flex: 1 1 140px;
+  }
+}

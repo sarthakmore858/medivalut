@@ -1,0 +1,1737 @@
+/* ==========================================================================
+   MEDIVAULT Visual Layer
+   Unified design system across sign-in, legal pages, and signed-in workspace.
+   Aligned with DESIGN.md & tokens/medivault-tokens.json.
+   ========================================================================== */
+
+@media screen {
+  :root {
+    --background: #f7f7f4;
+    --surface: #ffffff;
+    --surface-sidebar: #fbfbf9;
+    --surface-subtle: #fafaf7;
+    --hover: #f4f4ef;
+    --line: #e6e5de;
+    --line-strong: #d5d4cb;
+
+    --ink: #16201c;
+    --text: #334039;
+    --muted: #526058;
+    --subtle: #5b6860;
+
+    --accent: #059669;
+    --accent-strong: #047857;
+    --accent-dark: #065f46;
+    --accent-light: #eaf5ef;
+    --accent-border: #c6e3d3;
+
+    --avatar-bg: #eaf2ed;
+    --avatar-border: #d5e5dc;
+    --avatar-text: #2e5945;
+
+    --slate-bg: #eff1ee;
+    --slate-text: #45524b;
+    --amber-bg: #fef3d6;
+    --amber-text: #7c4a03;
+    --blue-bg: #e9f2fc;
+    --blue-text: #1e548a;
+    --red-bg: #fdeceb;
+    --red-text: #9b241c;
+
+    --radius-sm: 7px;
+    --radius: 10px;
+    --radius-lg: 12px;
+    --radius-modal: 14px;
+
+    --shadow-sm: 0 1px 2px rgba(22, 32, 28, 0.05);
+    --shadow-card-hover: 0 8px 22px -14px rgba(22, 32, 28, 0.24), 0 1px 3px rgba(22, 32, 28, 0.04);
+    --shadow-md: 0 18px 44px -18px rgba(22, 32, 28, 0.28), 0 2px 8px rgba(22, 32, 28, 0.06);
+
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration: 160ms;
+
+    color-scheme: light;
+    accent-color: var(--accent-strong);
+  }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text);
+    font-feature-settings: "cv11", "ss03";
+    line-height: 1.55;
+    caret-color: var(--accent-strong);
+  }
+
+  ::selection {
+    background: #b9dccb;
+    color: #0f2b20;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #d3d6cf;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #b5bcb4;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+
+  /* Typography hierarchy & readability */
+  h1, h2, h3, h4 {
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  button, a, select, input, textarea, [tabindex] {
+    touch-action: manipulation;
+  }
+
+  button {
+    transition:
+      background-color var(--duration) var(--ease),
+      border-color var(--duration) var(--ease),
+      color var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease),
+      opacity var(--duration) var(--ease),
+      transform 100ms var(--ease);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Shared Form Controls, Buttons & Focus Rings
+     ------------------------------------------------------------------------ */
+  .field-label {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 550;
+  }
+
+  .field-hint {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  input,
+  select,
+  textarea {
+    border-radius: var(--radius-sm);
+    border-color: var(--line-strong);
+    background-color: var(--surface);
+    color: var(--ink);
+    font-size: 13.5px;
+    min-height: 42px;
+    transition:
+      border-color var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease),
+      background-color var(--duration) var(--ease);
+  }
+
+  input:hover:not(:disabled),
+  select:hover:not(:disabled),
+  textarea:hover:not(:disabled) {
+    border-color: #b7bab0;
+  }
+
+  .input-with-icon:focus-within,
+  .search-input:focus-within,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--accent-strong);
+    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.16);
+    outline: none;
+  }
+
+  .input-with-icon {
+    border-radius: var(--radius-sm);
+  }
+
+  .input-with-icon > input {
+    font-size: 13.5px;
+  }
+
+  .input-with-icon > input:focus-visible,
+  .search-input input:focus-visible {
+    box-shadow: none;
+  }
+
+  .btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+
+  .btn-sm {
+    min-height: 34px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 550;
+  }
+
+  .btn-primary {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(4, 120, 87, 0.24);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    border-color: var(--line-strong);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--hover);
+    border-color: #b7bab0;
+    color: var(--ink);
+  }
+
+  .btn-ghost {
+    color: var(--muted);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--accent-light);
+    color: var(--accent-strong);
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+  }
+
+  .icon-btn:hover:not(:disabled) {
+    background: var(--hover);
+    color: var(--ink);
+  }
+
+  /* Semantic Status Badges (matching actual DOM classes) */
+  .badge {
+    border-radius: 999px;
+    padding: 3px 10px;
+    min-height: 24px;
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.35;
+    box-shadow: inset 0 0 0 1px rgba(22, 32, 28, 0.08);
+  }
+
+  .badge-green {
+    background: var(--accent-light);
+    color: #0f5c3a;
+    box-shadow: inset 0 0 0 1px rgba(15, 92, 58, 0.14);
+  }
+
+  .badge-amber {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+    box-shadow: inset 0 0 0 1px rgba(124, 74, 3, 0.16);
+  }
+
+  .badge-blue {
+    background: var(--blue-bg);
+    color: var(--blue-text);
+    box-shadow: inset 0 0 0 1px rgba(30, 84, 138, 0.14);
+  }
+
+  .badge-red {
+    background: var(--red-bg);
+    color: var(--red-text);
+    box-shadow: inset 0 0 0 1px rgba(155, 36, 28, 0.16);
+  }
+
+  .badge-slate {
+    background: var(--slate-bg);
+    color: var(--slate-text);
+    box-shadow: inset 0 0 0 1px rgba(69, 82, 75, 0.14);
+  }
+
+  .avatar {
+    background: var(--avatar-bg);
+    border-color: var(--avatar-border);
+    color: var(--avatar-text);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .avatar-sm {
+    font-size: 10.5px;
+  }
+
+  .avatar-lg {
+    background: var(--accent-light);
+    border-color: var(--accent-border);
+    color: var(--accent-strong);
+    font-size: 17px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Sign-In & Standalone Legal Surfaces
+     ------------------------------------------------------------------------ */
+  .auth-page {
+    background:
+      radial-gradient(960px 440px at 50% -12%, rgba(4, 120, 87, 0.065), transparent 65%),
+      linear-gradient(180deg, #fafaf7 0%, var(--background) 100%);
+  }
+
+  .auth-topbar {
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: saturate(1.2) blur(8px);
+    padding: 18px 36px;
+  }
+
+  .auth-environment {
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .auth-main {
+    max-width: 1060px;
+    gap: 56px;
+    padding: 40px 28px;
+    align-items: start;
+  }
+
+  .login-form-section {
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .auth-lock {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius);
+    background: var(--accent-light);
+    border-color: var(--accent-border);
+    color: var(--accent-strong);
+    margin-bottom: 20px;
+  }
+
+  .auth-form-heading h1 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .auth-form-heading p {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-top: 8px;
+  }
+
+  .forgot-link {
+    font-size: 12.5px;
+    font-weight: 550;
+    margin-top: -6px;
+  }
+
+  .login-submit {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .auth-security-note {
+    border-top-color: var(--line);
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+
+  .auth-security-note p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .demo-section {
+    border-left-color: var(--line);
+    padding-left: 48px;
+  }
+
+  .demo-section-heading > .subtle-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-border);
+  }
+
+  .demo-section-heading h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-top: 14px;
+  }
+
+  .demo-section-heading p {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  .demo-accounts {
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .demo-account {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    min-height: 64px;
+  }
+
+  .demo-account:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-subtle);
+  }
+
+  .demo-account.demo-selected {
+    border-color: var(--accent-strong);
+    background: var(--accent-light);
+    box-shadow: 0 0 0 1px var(--accent-strong);
+  }
+
+  .demo-account strong {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .demo-account small {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+  }
+
+  .demo-role-icon {
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    padding: 8px;
+    background: var(--hover);
+    color: var(--text);
+  }
+
+  .demo-selected .demo-role-icon {
+    border-color: var(--accent-border);
+    background: var(--surface);
+    color: var(--accent-strong);
+  }
+
+  .demo-password {
+    background: var(--surface);
+    border-color: var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .demo-password code {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: var(--hover);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+  }
+
+  .demo-password .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .demo-disclaimer p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .login-error p {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .auth-footer {
+    border-top-color: var(--line);
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--muted);
+    font-size: 12px;
+    padding: 18px 36px;
+  }
+
+  .auth-footer button {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .standalone-legal {
+    background: var(--background);
+  }
+
+  /* ------------------------------------------------------------------------
+     Signed-In Application Shell
+     ------------------------------------------------------------------------ */
+  body:has(.app-shell) .app-shell {
+    isolation: isolate;
+  }
+
+  body:has(.app-shell) .sidebar {
+    background: var(--surface-sidebar);
+    border-right: 1px solid var(--line);
+    width: 244px;
+    padding: 22px 14px 0;
+    overscroll-behavior: contain;
+  }
+
+  body:has(.app-shell) .app-workspace {
+    margin-left: 244px;
+  }
+
+  body:has(.app-shell) .sidebar-brand {
+    padding: 0 6px;
+    height: 38px;
+  }
+
+  body:has(.app-shell) .hospital-selector {
+    border-radius: var(--radius);
+    border-color: var(--line);
+    background: var(--surface);
+    padding: 10px 12px;
+    margin: 16px 0 22px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  body:has(.app-shell) .hospital-selector > span:nth-child(2) {
+    min-width: 0;
+  }
+
+  body:has(.app-shell) .hospital-selector strong {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  body:has(.app-shell) .hospital-selector small {
+    font-size: 11.5px;
+    margin-top: 2px;
+    color: var(--muted);
+  }
+
+  body:has(.app-shell) .hospital-icon {
+    border-radius: 8px;
+    border-color: var(--line);
+    background: var(--surface-subtle);
+    color: var(--accent-strong);
+    width: 34px;
+    height: 34px;
+  }
+
+  body:has(.app-shell) .hospital-selector:hover {
+    background: var(--surface);
+    border-color: var(--line-strong);
+  }
+
+  body:has(.app-shell) .sidebar-section-label,
+  body:has(.app-shell) .operations-label,
+  body:has(.app-shell) .eyebrow {
+    color: var(--subtle);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    line-height: 1.4;
+  }
+
+  body:has(.app-shell) .nav-item {
+    min-height: 40px;
+    padding: 8px 12px;
+    margin-bottom: 3px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    gap: 10px;
+  }
+
+  body:has(.app-shell) .nav-item > svg {
+    width: 17px;
+    height: 17px;
+    stroke-width: 1.75;
+  }
+
+  body:has(.app-shell) .nav-item:hover {
+    background: #efefea;
+    color: var(--ink);
+  }
+
+  body:has(.app-shell) .nav-item.nav-active {
+    background: var(--surface);
+    color: var(--accent-strong);
+    border-color: var(--line);
+    box-shadow: var(--shadow-sm);
+    font-weight: 600;
+  }
+
+  body:has(.app-shell) .nav-count {
+    background: var(--accent-light);
+    color: var(--accent-strong);
+    border-radius: 999px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  body:has(.app-shell) .sidebar-system {
+    color: var(--muted);
+    font-size: 11.5px;
+    padding: 14px 12px;
+  }
+
+  body:has(.app-shell) .sidebar-user {
+    padding: 14px 2px;
+    border-top-color: var(--line);
+  }
+
+  body:has(.app-shell) .sidebar-user-name strong {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  body:has(.app-shell) .sidebar-user-name span {
+    font-size: 11.5px;
+    margin-top: 2px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  body:has(.app-shell) .sidebar-user .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Topbar */
+  body:has(.app-shell) .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 64px;
+    padding: 0 32px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+  }
+
+  body:has(.app-shell) .header-left,
+  body:has(.app-shell) .header-right {
+    min-width: 0;
+  }
+
+  body:has(.app-shell) .breadcrumbs {
+    font-size: 12.5px;
+    color: var(--muted);
+    gap: 8px;
+  }
+
+  body:has(.app-shell) .breadcrumbs .breadcrumb-current {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  body:has(.app-shell) .global-search {
+    width: 248px;
+    height: 38px;
+    padding: 0 10px;
+    background: var(--hover);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    transition:
+      background-color var(--duration) var(--ease),
+      border-color var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease);
+  }
+
+  body:has(.app-shell) .global-search:hover {
+    border-color: var(--line-strong);
+  }
+
+  body:has(.app-shell) .global-search:focus-within {
+    background: var(--surface);
+    border-color: var(--accent-strong);
+    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
+  }
+
+  body:has(.app-shell) .global-search > input {
+    font-size: 12.5px;
+    color: var(--ink);
+    min-height: 36px;
+  }
+
+  body:has(.app-shell) .global-search kbd {
+    background: var(--surface);
+    border-color: var(--line-strong);
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 2px 5px;
+    border-radius: 4px;
+  }
+
+  body:has(.app-shell) .header-profile {
+    font-size: 13px;
+    font-weight: 550;
+    padding: 4px 6px;
+    border-radius: var(--radius-sm);
+  }
+
+  body:has(.app-shell) .header-profile:hover {
+    background: var(--hover);
+  }
+
+  body:has(.app-shell) .role-label {
+    font-size: 11px;
+    font-weight: 550;
+    color: var(--muted);
+    background: var(--surface-subtle);
+    border-color: var(--line);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+
+  body:has(.app-shell) .notification-dot {
+    width: 6px;
+    height: 6px;
+    top: 6px;
+    right: 6px;
+  }
+
+  /* Main Content & Page Headings */
+  body:has(.app-shell) .main-content {
+    max-width: 1440px;
+    width: 100%;
+    margin-inline: auto;
+    padding: 28px 32px;
+    min-height: calc(100vh - 64px);
+  }
+
+  body:has(.app-shell) .page-heading {
+    margin-bottom: 20px;
+  }
+
+  body:has(.app-shell) .page-heading h1 {
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -0.028em;
+    line-height: 1.18;
+  }
+
+  body:has(.app-shell) .page-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+    max-width: 66ch;
+  }
+
+  body:has(.app-shell) .today-date {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  body:has(.app-shell) .overview-subheading {
+    font-size: 12px;
+    padding-bottom: 12px;
+    margin: 0 0 20px;
+    border-bottom-color: var(--line);
+    color: var(--muted);
+  }
+
+  /* Metric Cards */
+  body:has(.app-shell) .metric-grid {
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  body:has(.app-shell) .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease),
+      background-color var(--duration) var(--ease);
+  }
+
+  body:has(.app-shell) .metric-card:hover:not(:disabled) {
+    border-color: var(--line-strong);
+    background: var(--surface);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  body:has(.app-shell) .metric-card.metric-accent:hover:not(:disabled) {
+    border-color: var(--accent-border);
+  }
+
+  body:has(.app-shell) .metric-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 550;
+  }
+
+  body:has(.app-shell) .metric-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--hover);
+    border: 1px solid var(--line);
+    justify-content: center;
+    color: var(--muted);
+  }
+
+  body:has(.app-shell) .metric-accent .metric-icon {
+    background: var(--accent-light);
+    border-color: var(--accent-border);
+    color: var(--accent-strong);
+  }
+
+  body:has(.app-shell) .metric-value {
+    font-size: 33px;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    margin: 12px 0 8px;
+  }
+
+  body:has(.app-shell) .metric-value > svg {
+    opacity: 0.35;
+    color: var(--subtle);
+    transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease), color var(--duration) var(--ease);
+  }
+
+  body:has(.app-shell) .metric-card:hover:not(:disabled) .metric-value > svg,
+  body:has(.app-shell) .metric-card:focus-visible .metric-value > svg {
+    opacity: 1;
+    color: var(--accent-strong);
+    transform: translate(1px, -1px);
+  }
+
+  body:has(.app-shell) .metric-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  body:has(.app-shell) .metric-accent .metric-note {
+    color: var(--accent-strong);
+    font-weight: 500;
+  }
+
+  /* Dashboard Grid & Panels */
+  body:has(.app-shell) .dashboard-grid {
+    gap: 22px;
+    grid-template-columns: minmax(0, 1fr) 316px;
+  }
+
+  body:has(.app-shell) .dashboard-main,
+  body:has(.app-shell) .dashboard-aside {
+    gap: 22px;
+  }
+
+  body:has(.app-shell) .panel,
+  body:has(.app-shell) .patient-header,
+  body:has(.app-shell) .empty-state {
+    background: var(--surface);
+    border-color: var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  body:has(.app-shell) .panel {
+    border-radius: var(--radius-lg);
+  }
+
+  /* Crucial fix: preserve panel heading padding while keeping inline-section compact */
+  body:has(.app-shell) .section-heading {
+    padding: 20px 22px 16px;
+  }
+
+  body:has(.app-shell) .section-heading.inline-section {
+    padding: 0 0 14px;
+  }
+
+  body:has(.app-shell) .consultation-aside .section-heading {
+    padding: 18px 20px 14px;
+  }
+
+  body:has(.app-shell) .section-heading h2 {
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  body:has(.app-shell) .section-heading p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  body:has(.app-shell) .section-heading .btn-ghost {
+    padding-right: 10px;
+  }
+
+  body:has(.app-shell) .compact-select {
+    min-height: 34px;
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  /* Chart */
+  body:has(.app-shell) .chart-legend {
+    font-size: 12px;
+    padding: 0 22px 4px;
+  }
+
+  body:has(.app-shell) .chart-label {
+    font-size: 11px;
+    font-weight: 500;
+    fill: var(--muted);
+  }
+
+  body:has(.app-shell) .chart-line {
+    stroke-width: 2.25px;
+  }
+
+  body:has(.app-shell) .chart-tooltip-text {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* Quick Actions & Activity Timeline */
+  body:has(.app-shell) .quick-actions {
+    padding: 0 18px 8px;
+  }
+
+  body:has(.app-shell) .quick-action {
+    padding: 13px 6px;
+    border-bottom-color: #efefe9;
+    border-radius: 8px;
+  }
+
+  body:has(.app-shell) .quick-action:hover:not(:disabled) {
+    background: var(--surface-subtle);
+  }
+
+  body:has(.app-shell) .quick-action-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border-color: var(--line);
+    background: var(--hover);
+  }
+
+  body:has(.app-shell) .quick-action strong {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  body:has(.app-shell) .quick-action small {
+    font-size: 12px;
+    margin-top: 3px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  body:has(.app-shell) .live-indicator {
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--accent-light);
+    border: 1px solid var(--accent-border);
+    padding: 3px 9px;
+    border-radius: 999px;
+    gap: 6px;
+  }
+
+  body:has(.app-shell) .live-indicator > span {
+    width: 6px;
+    height: 6px;
+  }
+
+  body:has(.app-shell) .activity-list {
+    padding: 0 22px;
+  }
+
+  body:has(.app-shell) .activity-item {
+    padding-bottom: 18px;
+  }
+
+  body:has(.app-shell) .activity-item:not(:last-child):before {
+    left: 14px;
+    top: 31px;
+  }
+
+  body:has(.app-shell) .activity-symbol {
+    width: 30px;
+    height: 30px;
+    border-color: var(--line);
+  }
+
+  body:has(.app-shell) .activity-copy {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  body:has(.app-shell) .activity-meta {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  body:has(.app-shell) .activity-view-all {
+    font-size: 12.5px;
+    font-weight: 550;
+    min-height: 44px;
+    background: var(--surface-subtle);
+  }
+
+  body:has(.app-shell) .connected-note strong {
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  body:has(.app-shell) .connected-note p {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  /* Tables & Toolbars */
+  body:has(.app-shell) .tabs-toolbar {
+    padding: 0 22px;
+  }
+
+  body:has(.app-shell) .tabs {
+    gap: 24px;
+  }
+
+  body:has(.app-shell) .tabs > button {
+    min-height: 46px;
+    padding: 12px 0;
+    font-size: 13.5px;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  body:has(.app-shell) .tabs > button:hover {
+    color: var(--ink);
+  }
+
+  body:has(.app-shell) .tabs > button.tab-active {
+    color: var(--accent-strong);
+    border-bottom-width: 2px;
+  }
+
+  body:has(.app-shell) .tab-count {
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  body:has(.app-shell) .table-toolbar {
+    padding: 16px 22px;
+    gap: 12px;
+  }
+
+  body:has(.app-shell) .search-input {
+    min-height: 40px;
+    border-radius: var(--radius-sm);
+    border-color: var(--line-strong);
+  }
+
+  body:has(.app-shell) .search-input input {
+    min-height: 38px;
+    font-size: 13.5px;
+  }
+
+  body:has(.app-shell) .filter-select {
+    min-height: 40px;
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+  }
+
+  body:has(.app-shell) .table-toolbar-note {
+    font-size: 12px;
+  }
+
+  body:has(.app-shell) .table-scroll {
+    overscroll-behavior-x: contain;
+  }
+
+  body:has(.app-shell) th {
+    background: var(--surface-subtle);
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    padding: 12px 20px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  body:has(.app-shell) td {
+    font-size: 13.5px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #efefe9;
+    font-variant-numeric: tabular-nums;
+  }
+
+  body:has(.app-shell) th + th,
+  body:has(.app-shell) td + td {
+    padding-left: 14px;
+  }
+
+  body:has(.app-shell) tbody tr {
+    transition: background-color 120ms var(--ease);
+  }
+
+  body:has(.app-shell) tbody tr:hover {
+    background: #f7f8f3;
+  }
+
+  body:has(.app-shell) .person-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  body:has(.app-shell) .cell-secondary {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  body:has(.app-shell) .table-time,
+  body:has(.app-shell) .timestamp-cell {
+    font-size: 12.5px;
+  }
+
+  body:has(.app-shell) .blood-group {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+
+  body:has(.app-shell) .table-footer {
+    padding: 12px 22px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface-subtle);
+  }
+
+  body:has(.app-shell) .table-footer strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  body:has(.app-shell) .pagination > span {
+    min-width: 28px;
+    height: 28px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--surface);
+  }
+
+  body:has(.app-shell) .pagination .icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Patient Record, Consultations, Lab & Beds */
+  body:has(.app-shell) .back-link button {
+    font-size: 12.5px;
+    font-weight: 550;
+  }
+
+  body:has(.app-shell) .patient-header {
+    padding: 22px 24px;
+    border-radius: var(--radius-lg);
+  }
+
+  body:has(.app-shell) .patient-identity h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  body:has(.app-shell) .record-id {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+
+  body:has(.app-shell) .patient-header p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  body:has(.app-shell) .shared-record {
+    font-size: 12px;
+    font-weight: 550;
+  }
+
+  body:has(.app-shell) .record-section > h3 {
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  body:has(.app-shell) .detail-grid dt {
+    font-size: 12px;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  body:has(.app-shell) .detail-grid dd {
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  body:has(.app-shell) .allergy-notice {
+    border: 1px solid #f0d285;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+  }
+
+  body:has(.app-shell) .info-notice {
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+  }
+
+  body:has(.app-shell) .record-appointment-heading > span:first-child,
+  body:has(.app-shell) .record-appointment p {
+    font-size: 12px;
+  }
+
+  body:has(.app-shell) .record-appointment small {
+    font-size: 11.5px;
+  }
+
+  body:has(.app-shell) .record-access-note p,
+  body:has(.app-shell) .admission-summary p,
+  body:has(.app-shell) .care-event p,
+  body:has(.app-shell) .encounter-heading,
+  body:has(.app-shell) .diagnostic-result p {
+    font-size: 12.5px;
+  }
+
+  body:has(.app-shell) .appointment-date-bar {
+    padding: 16px 22px;
+  }
+
+  body:has(.app-shell) .attendance-summary {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  body:has(.app-shell) .time-slots > button {
+    font-size: 12px;
+    font-weight: 550;
+    padding: 9px 6px;
+    border-radius: var(--radius-sm);
+  }
+
+  body:has(.app-shell) .medicine-row .field-label {
+    font-size: 12px;
+  }
+
+  body:has(.app-shell) .medicine-row input {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  body:has(.app-shell) .context-label {
+    font-size: 12px;
+    font-weight: 550;
+  }
+
+  body:has(.app-shell) .context-copy {
+    font-size: 13px;
+  }
+
+  body:has(.app-shell) .test-option strong {
+    font-size: 13px;
+    font-weight: 550;
+  }
+
+  body:has(.app-shell) .test-option small {
+    font-size: 12px;
+  }
+
+  body:has(.app-shell) .restricted-label {
+    font-size: 12px;
+    font-weight: 550;
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+
+  body:has(.app-shell) .lab-pipeline > button {
+    border-radius: var(--radius);
+    border-color: var(--line);
+    box-shadow: var(--shadow-sm);
+    padding: 16px;
+  }
+
+  body:has(.app-shell) .lab-pipeline > button > span:nth-child(2) {
+    font-size: 12px;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  body:has(.app-shell) .lab-pipeline strong {
+    font-size: 24px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  body:has(.app-shell) .lab-pipeline > button.pipeline-selected {
+    border-color: var(--accent-strong);
+    box-shadow: 0 0 0 1px var(--accent-strong);
+  }
+
+  body:has(.app-shell) .pipeline-number {
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  body:has(.app-shell) .bed-legend {
+    font-size: 12px;
+  }
+
+  body:has(.app-shell) .bed-group-heading h2 {
+    font-size: 15px;
+  }
+
+  body:has(.app-shell) .bed-group-heading > small {
+    font-size: 12px;
+  }
+
+  body:has(.app-shell) .bed-unit {
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  body:has(.app-shell) .bed-unit > strong {
+    font-size: 14px;
+  }
+
+  body:has(.app-shell) .bed-unit > span {
+    font-size: 12px;
+  }
+
+  body:has(.app-shell) .bed-unit > small {
+    font-size: 11.5px;
+    font-weight: 550;
+  }
+
+  body:has(.app-shell) .page-note {
+    font-size: 12px;
+  }
+
+  body:has(.app-shell) .app-footer {
+    font-size: 12px;
+    padding-top: 28px;
+  }
+
+  body:has(.app-shell) .app-footer button {
+    font-size: 12px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Popovers, Modals, Toasts & Loading Skeletons
+     ------------------------------------------------------------------------ */
+  .popover {
+    border-color: var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .popover-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .search-results strong {
+    font-size: 13px;
+  }
+
+  .search-results small {
+    font-size: 11.5px;
+  }
+
+  .notification-item strong {
+    font-size: 12.5px;
+  }
+
+  .notification-item p {
+    font-size: 12px;
+  }
+
+  .subtle-tag {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .modal {
+    width: min(520px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    border-radius: var(--radius-modal);
+    border-color: var(--line);
+    box-shadow: var(--shadow-md);
+    overscroll-behavior: contain;
+  }
+
+  .modal-wide {
+    width: min(680px, calc(100vw - 32px));
+  }
+
+  .modal[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal[open] > form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .modal-heading {
+    flex-shrink: 0;
+  }
+
+  .modal-heading h2 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .modal-heading p {
+    font-size: 13px;
+  }
+
+  .modal-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .modal-footer {
+    flex-shrink: 0;
+    background: var(--surface-subtle);
+  }
+
+  .modal::backdrop {
+    background: rgba(22, 32, 28, 0.42);
+    backdrop-filter: blur(3px);
+  }
+
+  .toast {
+    border-radius: var(--radius);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .toast-region {
+    bottom: 20px;
+    right: 20px;
+  }
+
+  /* Subtle shimmer for loading skeleton */
+  .skeleton {
+    background: linear-gradient(90deg, #ecece6 25%, #f5f5f0 50%, #ecece6 75%);
+    background-size: 200% 100%;
+    animation: mv-shimmer 1.4s ease-in-out infinite;
+  }
+
+  @keyframes mv-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 1180px) {
+  body:has(.app-shell) .sidebar {
+    width: 220px;
+  }
+
+  body:has(.app-shell) .app-workspace {
+    margin-left: 220px;
+  }
+
+  body:has(.app-shell) .main-content {
+    max-width: none;
+    padding: 24px;
+  }
+
+  body:has(.app-shell) .topbar {
+    padding: 0 24px;
+  }
+
+  body:has(.app-shell) .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+
+@media screen and (max-width: 1050px) {
+  body:has(.app-shell) .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 820px) {
+  body:has(.app-shell) .sidebar {
+    width: min(288px, 86vw);
+  }
+
+  body:has(.app-shell) .app-workspace {
+    margin-left: 0;
+  }
+
+  .auth-main {
+    gap: 32px;
+    padding: 24px 20px;
+  }
+
+  .login-form-section {
+    max-width: none;
+    padding: 24px;
+  }
+
+  .demo-section {
+    padding-left: 0;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  body:has(.app-shell) .topbar {
+    height: 60px;
+    padding: 0 16px;
+  }
+
+  body:has(.app-shell) .main-content {
+    padding: 20px 16px;
+    min-height: calc(100vh - 60px);
+  }
+
+  body:has(.app-shell) .page-heading {
+    margin-bottom: 16px;
+  }
+
+  body:has(.app-shell) .page-heading h1 {
+    font-size: 23px;
+  }
+
+  body:has(.app-shell) .metric-card {
+    padding: 16px;
+    min-width: 0;
+  }
+
+  body:has(.app-shell) .metric-value {
+    font-size: 29px;
+  }
+
+  body:has(.app-shell) .panel,
+  body:has(.app-shell) .metric-card {
+    border-radius: var(--radius);
+  }
+
+  body:has(.app-shell) .section-heading {
+    padding: 16px 18px 12px;
+  }
+
+  body:has(.app-shell) .patient-header {
+    padding: 18px;
+  }
+
+  /* Accessible 44px touch targets on touch viewports */
+  .btn,
+  .btn-sm,
+  body:has(.app-shell) .nav-item,
+  body:has(.app-shell) .tabs > button,
+  input,
+  select,
+  textarea,
+  body:has(.app-shell) .search-input,
+  body:has(.app-shell) .filter-select {
+    min-height: 44px;
+  }
+
+  .icon-btn,
+  body:has(.app-shell) .pagination .icon-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .toast-region {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .modal {
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .auth-topbar,
+  .auth-footer {
+    padding: 16px 20px;
+  }
+
+  body:has(.app-shell) .global-search {
+    width: auto;
+    height: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+
+  body:has(.app-shell) .global-search:focus-within {
+    padding: 6px 10px;
+    background: var(--surface);
+    border: 1px solid var(--accent-strong);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion (preserve non-spatial state feedback; suppress movement)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  .metric-card,
+  .nav-item,
+  tbody tr {
+    transition-property: background-color, border-color, color, opacity !important;
+    transition-duration: 150ms !important;
+    transform: none !important;
+  }
+
+  .skeleton {
+    animation: none !important;
+    background: var(--line);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Print Stylesheet (Laboratory & Clinical Reports)
+   -------------------------------------------------------------------------- */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .report-letterhead {
+    border-bottom-color: #111111;
+  }
+
+  .report-demographics {
+    background: #f5f5f5 !important;
+    border: 1px solid #d4d4d4;
+  }
+}
